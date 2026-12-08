@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { SET_CART, SET_ERROR, SET_LOADING } from "./actionType";
 
-const baseURL = "https://satuteam.herokuapp.com/carts";
+const baseURL = `${import.meta.env.VITE_API_URL ?? "http://localhost:3001"}/carts`;
 
 export function setCart(payload) {
 	return {
@@ -60,7 +60,6 @@ export function deleteCart(id) {
 		} catch (error) {
 			dispatch(setError(error));
 		} finally {
-			setTimeout(3000);
 			await dispatch(fetchCart());
 		}
 	};
